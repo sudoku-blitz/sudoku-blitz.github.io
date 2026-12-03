@@ -1,38 +1,86 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sudoku Flash – fast Sudoku against the clock</title>
-<meta name="description" content="Sudoku against the clock, plus a new daily Sudoku with a leaderboard. Free on iPhone.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://sudoku-blitz.github.io/">
-<meta property="og:title" content="Sudoku Flash – can you beat me?"><meta property="og:description" content="Sudoku in 30 seconds: combos, a new daily puzzle and 36 ranks. Free on iPhone.">
-<meta property="og:image" content="https://sudoku-blitz.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sudoku-blitz.github.io/og-image.png">
-<meta name="apple-itunes-app" content="app-id=6835100438">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sudoku Flash – fast Sudoku in Japanese ink</title>
+<meta name="description" content="Sudoku against the clock, five Sudoku variants and a new Daily Sudoku every day. Free on iPhone, iPad and Android.">
+<meta name="theme-color" content="#f3ece0">
+<meta property="og:title" content="Sudoku Flash">
+<meta property="og:description" content="Can you beat my time? Play today's Daily Sudoku.">
+<meta property="og:image" content="https://sudoku-blitz.github.io/icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0e1124;color:#fff;text-align:center;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;box-sizing:border-box}
-h1{font-size:44px;line-height:1;margin:10px 0 4px;letter-spacing:1px}h1 span{color:#ffb020;display:block;font-size:56px}
-p{color:#a7acd9;font-size:18px;margin:8px 0 26px}
-.btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px}
-.btns a{display:block;padding:16px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;color:#2a1a00;background:#ffb020;box-shadow:0 4px 0 #b97400}
-.btns a.ios{background:#fff;color:#111;box-shadow:0 4px 0 #999}
-.btns a.soon{opacity:.45;pointer-events:none}
-.grid{display:grid;grid-template-columns:repeat(3,46px);gap:6px;transform:rotate(-8deg);margin-bottom:14px}
-.grid i{height:46px;border-radius:10px;background:#1c2150;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:24px}
-.grid i.a{background:#ffb020;color:#2a1a00}.grid i.b{background:#ff4f7a}
-footer{margin-top:40px;font-size:14px;color:#6c72a8}footer a{color:#a7acd9}
-</style></head>
+@font-face{font-family:'Shippori Mincho';font-weight:800;font-display:swap;src:url(fonts/shippori-mincho-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-700-normal.woff2) format('woff2')}
+:root{--paper:#f3ece0;--paper2:#fbf7ef;--ink:#24201c;--muted:#6a6560;--seal:#c8372d;--serif:'Shippori Mincho',Georgia,serif;--sans:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(32px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#fbf7ef 0%,var(--paper) 60%,#ece2d1 100%)}
+/* ink landscape behind everything */
+.scene{position:fixed;inset:auto 0 0 0;height:46vh;min-height:260px;pointer-events:none;z-index:0;opacity:.9}
+.scene svg{width:100%;height:100%;display:block}
+.iconWrap{position:relative;margin-bottom:22px}
+.iconWrap::before{content:'';position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:var(--seal);opacity:.16;z-index:-1}
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:420px;width:100%}
+.icon{width:132px;height:132px;border-radius:30px;border:3px solid var(--ink);box-shadow:0 8px 0 -2px rgba(36,32,28,.25),0 18px 40px rgba(36,32,28,.18);display:block;background:var(--paper2)}
+.seal{display:inline-block;font-family:var(--serif);font-weight:800;font-size:15px;color:var(--paper2);background:var(--seal);border-radius:4px;padding:3px 6px 4px;letter-spacing:2px;margin-bottom:10px;transform:rotate(-3deg)}
+h1{font-family:var(--serif);font-weight:800;font-size:46px;line-height:1.02;margin:0 0 10px;letter-spacing:.5px}
+h1 span{display:block;color:var(--seal);font-size:56px;letter-spacing:4px}
+p.tag{color:var(--muted);font-size:18px;line-height:1.5;margin:6px 0 28px;font-weight:500}
+.btns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
+.btns a{display:block;padding:16px 14px;border-radius:8px 22px 8px 22px;font-weight:700;font-size:18px;text-decoration:none;border:2.5px solid var(--ink);
+  transition:transform .08s,box-shadow .08s}
+.btns a.ios{background:var(--ink);color:var(--paper2);box-shadow:0 5px 0 -1px rgba(36,32,28,.35)}
+.btns a.play{background:var(--paper2);color:var(--ink);box-shadow:0 5px 0 -1px rgba(36,32,28,.25)}
+.btns a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,32,28,.3)}
+footer{position:relative;z-index:1;margin-top:42px;font-size:14px;color:var(--muted)}
+footer a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(36,32,28,.35);text-underline-offset:3px}
+footer .dot{margin:0 6px;opacity:.6}
+@media (max-height:640px){.icon{width:104px;height:104px}.iconWrap{margin-bottom:14px}.iconWrap::before{width:180px;height:180px;margin:-90px 0 0 -90px}h1{font-size:38px}h1 span{font-size:46px}p.tag{margin-bottom:20px}}
+</style>
+</head>
 <body>
-<div class="grid"><i>3</i><i class="a">1</i><i>4</i><i class="b">2</i><i>9</i><i>6</i><i>5</i><i>8</i><i class="a">7</i></div>
-<h1>SUDOKU<span>FLASH</span></h1>
-<p>Solve fast. Stay alive.<br>New Daily Sudoku every day.</p>
-<div class="btns">
-  <a id="ios" class="ios" href="https://apps.apple.com/app/id…">▶ Download on the App Store</a>
-  <a id="play" href="https://play.google.com/store/apps/details?id=com.puzzleblitz.sudoku">▶ Download on Google Play</a>
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 330 C140 300 220 250 330 270 C430 288 470 230 560 240 C660 250 700 300 820 285 C930 272 1010 230 1200 260 L1200 500 L0 500Z" fill="#24201c" opacity=".07"/>
+    <path d="M340 380 L560 175 Q600 140 640 175 L870 380Z" fill="#24201c" opacity=".14"/>
+    <path d="M520 214 L560 175 Q600 140 640 175 L680 214 Q640 228 600 210 Q560 230 520 214Z" fill="#fbf7ef" opacity=".9"/>
+    <path d="M0 410 C180 380 300 420 470 400 C640 380 760 430 940 405 C1060 390 1130 400 1200 395 L1200 500 L0 500Z" fill="#24201c" opacity=".12"/>
+    <g fill="none" stroke="#24201c" stroke-width="5" stroke-linecap="round" opacity=".55">
+      <path d="M170 440 L170 330 M250 440 L250 330 M150 345 L270 345 M140 330 Q210 318 280 330"/>
+    </g>
+    <path d="M140 326 Q210 312 282 326 L284 334 Q210 322 138 334Z" fill="#c8372d" opacity=".8"/>
+    <g fill="none" stroke="#24201c" stroke-width="2.5" stroke-linecap="round" opacity=".45">
+      <path d="M930 120 q10 -8 20 0 q10 -8 20 0"/><path d="M990 90 q8 -6 16 0 q8 -6 16 0"/><path d="M880 150 q7 -5 14 0 q7 -5 14 0"/>
+    </g>
+  </svg>
 </div>
-<footer><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-use.html">Terms of Use</a> · <a href="mailto:sudokuflash.support@gmail.com">Contact</a> · <a href="legal-notice.html">Legal notice</a></footer>
+
+<main>
+  <div class="iconWrap"><img class="icon" src="icon.png" alt="Sudoku Flash app icon" width="132" height="132"></div>
+  <div class="seal">数独</div>
+  <h1>SUDOKU<span>FLASH</span></h1>
+  <p class="tag">Solve fast. Stay alive.<br>New Daily Sudoku every day.</p>
+  <div class="btns">
+    <a id="ios" class="ios" href="https://apps.apple.com/app/id6835100438">▶ Download on the App Store</a>
+    <a id="play" class="play" href="https://play.google.com/store/apps/details?id=com.puzzleblitz.sudoku">▶ Download on Google Play</a>
+  </div>
+</main>
+
+<footer>
+  <a href="privacy-policy.html">Privacy Policy</a><span class="dot">·</span><a href="terms-of-use.html">Terms of Use</a><span class="dot">·</span><a href="mailto:zafalonliam.b@gmail.com">Contact</a><span class="dot">·</span><a href="legal-notice.html">Legal notice</a>
+</footer>
+
 <script>
   // Opened on a phone? Send people straight to their store.
-  var ua = navigator.userAgent, ios = document.getElementById('ios'), play = document.getElementById('play');
-  if (/android/i.test(ua) && !play.classList.contains('soon')) location.replace(play.href);
-  else if (/iphone|ipad|ipod/i.test(ua) && !ios.classList.contains('soon')) location.replace(ios.href);
+  var ua = navigator.userAgent;
+  if (/android/i.test(ua)) location.replace(document.getElementById('play').href);
+  else if (/iphone|ipad|ipod/i.test(ua)) location.replace(document.getElementById('ios').href);
 </script>
-</body></html>
+</body>
+</html>
