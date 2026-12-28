@@ -8,26 +8,26 @@
 <meta name="theme-color" content="#f3ece0">
 <meta property="og:title" content="Sudoku Flash">
 <meta property="og:description" content="Can you beat my time? Play today's Daily Sudoku.">
-<meta property="og:image" content="https://sudoku-blitz.github.io/icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://sudoku-blitz.github.io/icon.png?v=2">
+<link rel="preload" as="image" href="background.webp">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <style>
-@font-face{font-family:'Shippori Mincho';font-weight:800;font-display:swap;src:url(fonts/shippori-mincho-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:800;font-display:swap;src:url(shippori-mincho-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(zen-kaku-gothic-new-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(zen-kaku-gothic-new-latin-700-normal.woff2) format('woff2')}
 :root{--paper:#f3ece0;--paper2:#fbf7ef;--ink:#24201c;--muted:#6a6560;--seal:#c8372d;--serif:'Shippori Mincho',Georgia,serif;--sans:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+html,body{margin:0;min-height:100%;color:var(--ink);font-family:var(--sans)}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:calc(32px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden;
-  background:radial-gradient(120% 80% at 50% 0%,#fbf7ef 0%,var(--paper) 60%,#ece2d1 100%)}
-/* ink landscape behind everything */
-.scene{position:fixed;inset:auto 0 0 0;height:46vh;min-height:260px;pointer-events:none;z-index:0;opacity:.9}
-.scene svg{width:100%;height:100%;display:block}
+  background:none}
+/* painted Mount Fuji from the game, always fills the window */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#f3ddcc url(background.webp) 50% 24%/cover no-repeat}
+@media (max-aspect-ratio:1/1){body::before{background-position:50% 38%}}
 .iconWrap{position:relative;margin-bottom:22px}
-.iconWrap::before{content:'';position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:var(--seal);opacity:.16;z-index:-1}
-main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:420px;width:100%}
-.icon{width:132px;height:132px;border-radius:30px;border:3px solid var(--ink);box-shadow:0 8px 0 -2px rgba(36,32,28,.25),0 18px 40px rgba(36,32,28,.18);display:block;background:var(--paper2)}
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:420px;width:100%;padding:34px 30px 32px;background:rgba(251,247,239,.97);border:1.5px solid #cbb48c;border-radius:26px;box-shadow:0 14px 40px rgba(70,40,30,.25)}
+.icon{width:132px;height:132px;border-radius:30px;border:2px solid #cbb48c;box-shadow:0 8px 0 -2px rgba(36,32,28,.25),0 18px 40px rgba(36,32,28,.18);display:block;background:var(--paper2)}
 .seal{display:inline-block;font-family:var(--serif);font-weight:800;font-size:15px;color:var(--paper2);background:var(--seal);border-radius:4px;padding:3px 6px 4px;letter-spacing:2px;margin-bottom:10px;transform:rotate(-3deg)}
 h1{font-family:var(--serif);font-weight:800;font-size:46px;line-height:1.02;margin:0 0 10px;letter-spacing:.5px}
 h1 span{display:block;color:var(--seal);font-size:56px;letter-spacing:4px}
@@ -35,34 +35,21 @@ p.tag{color:var(--muted);font-size:18px;line-height:1.5;margin:6px 0 28px;font-w
 .btns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
 .btns a{display:block;padding:16px 14px;border-radius:8px 22px 8px 22px;font-weight:700;font-size:18px;text-decoration:none;border:2.5px solid var(--ink);
   transition:transform .08s,box-shadow .08s}
-.btns a.ios{background:var(--ink);color:var(--paper2);box-shadow:0 5px 0 -1px rgba(36,32,28,.35)}
+
+.btns a.ios{background:linear-gradient(#345a88,#213f69);border-color:#1c3557;color:var(--paper2);box-shadow:0 5px 0 -1px rgba(36,32,28,.35)}
 .btns a.play{background:var(--paper2);color:var(--ink);box-shadow:0 5px 0 -1px rgba(36,32,28,.25)}
 .btns a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,32,28,.3)}
-footer{position:relative;z-index:1;margin-top:42px;font-size:14px;color:var(--muted)}
+footer{position:relative;z-index:1;margin-top:20px;padding:8px 18px;border-radius:14px;background:rgba(251,247,239,.97);font-size:14px;color:var(--muted)}
 footer a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(36,32,28,.35);text-underline-offset:3px}
 footer .dot{margin:0 6px;opacity:.6}
-@media (max-height:640px){.icon{width:104px;height:104px}.iconWrap{margin-bottom:14px}.iconWrap::before{width:180px;height:180px;margin:-90px 0 0 -90px}h1{font-size:38px}h1 span{font-size:46px}p.tag{margin-bottom:20px}}
+@media (max-height:780px){body{padding-top:16px;padding-bottom:14px}main{padding:20px 28px 22px}.icon{width:112px;height:112px;border-radius:26px}.iconWrap{margin-bottom:14px}p.tag{margin-bottom:18px}footer{margin-top:12px}}
+@media (max-height:640px){.icon{width:104px;height:104px}.iconWrap{margin-bottom:14px}h1{font-size:38px}h1 span{font-size:46px}p.tag{margin-bottom:20px}}
 </style>
 </head>
 <body>
-<div class="scene" aria-hidden="true">
-  <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice">
-    <path d="M0 330 C140 300 220 250 330 270 C430 288 470 230 560 240 C660 250 700 300 820 285 C930 272 1010 230 1200 260 L1200 500 L0 500Z" fill="#24201c" opacity=".07"/>
-    <path d="M340 380 L560 175 Q600 140 640 175 L870 380Z" fill="#24201c" opacity=".14"/>
-    <path d="M520 214 L560 175 Q600 140 640 175 L680 214 Q640 228 600 210 Q560 230 520 214Z" fill="#fbf7ef" opacity=".9"/>
-    <path d="M0 410 C180 380 300 420 470 400 C640 380 760 430 940 405 C1060 390 1130 400 1200 395 L1200 500 L0 500Z" fill="#24201c" opacity=".12"/>
-    <g fill="none" stroke="#24201c" stroke-width="5" stroke-linecap="round" opacity=".55">
-      <path d="M170 440 L170 330 M250 440 L250 330 M150 345 L270 345 M140 330 Q210 318 280 330"/>
-    </g>
-    <path d="M140 326 Q210 312 282 326 L284 334 Q210 322 138 334Z" fill="#c8372d" opacity=".8"/>
-    <g fill="none" stroke="#24201c" stroke-width="2.5" stroke-linecap="round" opacity=".45">
-      <path d="M930 120 q10 -8 20 0 q10 -8 20 0"/><path d="M990 90 q8 -6 16 0 q8 -6 16 0"/><path d="M880 150 q7 -5 14 0 q7 -5 14 0"/>
-    </g>
-  </svg>
-</div>
 
 <main>
-  <div class="iconWrap"><img class="icon" src="icon.png" alt="Sudoku Flash app icon" width="132" height="132"></div>
+  <div class="iconWrap"><img class="icon" src="icon.png?v=2" alt="Sudoku Flash app icon" width="132" height="132"></div>
   <div class="seal">数独</div>
   <h1>SUDOKU<span>FLASH</span></h1>
   <p class="tag">Solve fast. Stay alive.<br>New Daily Sudoku every day.</p>
@@ -73,7 +60,7 @@ footer .dot{margin:0 6px;opacity:.6}
 </main>
 
 <footer>
-  <a href="privacy-policy.html">Privacy Policy</a><span class="dot">·</span><a href="terms-of-use.html">Terms of Use</a><span class="dot">·</span><a href="mailto:zafalonliam.b@gmail.com">Contact</a><span class="dot">·</span><a href="legal-notice.html">Legal notice</a>
+  <a href="privacy-policy.html">Privacy Policy</a><span class="dot">·</span><a href="terms-of-use.html">Terms of Use</a><span class="dot">·</span><a href="mailto:sudokuflashmobile@gmail.com">Contact</a><span class="dot">·</span><a href="legal-notice.html">Legal notice</a>
 </footer>
 
 <script>
